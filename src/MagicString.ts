@@ -1208,24 +1208,24 @@ export class MagicString {
   }
 
   /**
-   * Returns true if the resulting source is empty (disregarding white space).
+   * Returns true if the resulting source has zero length.
    */
   isEmpty(): boolean {
     // mirrors toString(): the string-level intro and outro bookend the chunks
-    if (this.intro.length && this.intro.trim())
+    if (this.intro.length)
       return false
     let chunk: Chunk | null = this.firstChunk
     while (chunk) {
       if (
-        (chunk.intro.length && chunk.intro.trim())
-        || (chunk.content.length && chunk.content.trim())
-        || (chunk.outro.length && chunk.outro.trim())
+        chunk.intro.length
+        || chunk.content.length
+        || chunk.outro.length
       ) {
         return false
       }
       chunk = chunk.next
     }
-    if (this.outro.length && this.outro.trim())
+    if (this.outro.length)
       return false
     return true
   }
@@ -1243,6 +1243,29 @@ export class MagicString {
       chunk = chunk.next
     }
     return length
+  }
+
+  /**
+   * Returns the number of lines in the generated string, counting only content attached to the original characters.
+   * Content outside the string body (`s.prepend()`/`s.append()`, and inserts before the first or after the last
+   * character) is not counted, so this can differ from `s.toString().split('\n').length`.
+   */
+  lineCount(): number {
+    let chunk: Chunk | null = this.firstChunk
+    let lines = 0
+    let lastChar = ''
+    while (chunk) {
+      const section = chunk.intro + chunk.content + chunk.outro
+      lines += (section.match(/\n/g) || []).length
+      if (section.length) {
+        lastChar = section[section.length - 1]
+      }
+      chunk = chunk.next
+    }
+    if (lastChar !== '' && lastChar !== '\n') {
+      lines += 1
+    }
+    return lines
   }
 
   /**
