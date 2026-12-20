@@ -155,7 +155,7 @@ Indicates if the string has been changed.
 
 ### s.indent( prefix[, options] )
 
-Prefixes each line of the string with `prefix`. If `prefix` is not supplied, the indentation will be guessed from the original content, falling back to a single tab character. Returns `this`.
+Prefixes each line of the string with `prefix`. If `prefix` is not supplied, the indentation will be guessed from the original content, falling back to a single tab character. `prefix` can also be a number, in which case that many spaces are used as the indent. Returns `this`.
 
 Lines are counted in the generated string, so content added with `append*`/`prepend*` is indented too, and a line break inside that content starts a new line just like a line break in the original:
 
@@ -200,6 +200,24 @@ s.length() // still 7
 ```
 
 `s.prepend()` and `s.append()` always land outside the body, as do inserts made before the first character or after the last one.
+
+### s.lineCount()
+
+Returns the number of lines in the generated string, counting only content attached to the original characters. Content that sits outside the string body is not counted, so `s.lineCount()` and `s.toString().split('\n').length` can disagree:
+
+```js
+const s = new MagicString('abcde')
+
+s.appendLeft(2, '__')
+s.toString() // 'ab__cde'
+s.lineCount() // 1
+
+s.prepend('>>')
+s.toString() // '>>ab__cde'
+s.lineCount() // still 1
+```
+
+A trailing newline does not add a line: `'a\n'.lineCount()` is `1`. An empty string returns `0`.
 
 ### s.move( start, end, index[, affinity] )
 
