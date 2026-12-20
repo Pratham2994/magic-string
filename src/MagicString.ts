@@ -410,12 +410,20 @@ export class MagicString {
    * These ranges will be excluded from the indentation - useful for (e.g.) multiline strings.
    */
   indent(indentStr?: string, options?: IndentOptions): this
-  indent(indentStr?: string | IndentOptions, options?: IndentOptions): this {
+  /**
+   * Prefixes each line of the string with `n` spaces.
+   */
+  indent(n: number): this
+  indent(indentStr?: string | number | IndentOptions, options?: IndentOptions): this {
     const pattern = /^[^\r\n]/gm
 
     if (isObject(indentStr)) {
       options = indentStr
       indentStr = undefined
+    }
+
+    if (typeof indentStr === 'number') {
+      indentStr = ' '.repeat(indentStr)
     }
 
     if (indentStr === undefined) {

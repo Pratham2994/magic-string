@@ -275,5 +275,34 @@ describe('magicString', () => {
       const s = new MagicString('abcdefghijkl')
       assert.strictEqual(s.indent(''), s)
     })
+
+    it('should indent with n spaces when given a number', () => {
+      const s = new MagicString('abc\ndef\nghi')
+
+      s.indent(2)
+      assert.equal(s.toString(), '  abc\n  def\n  ghi')
+    })
+
+    it('should indent with 4 spaces when given 4', () => {
+      const s = new MagicString('a\nb')
+
+      s.indent(4)
+      assert.equal(s.toString(), '    a\n    b')
+    })
+
+    it('should indent zero spaces as noop', () => {
+      const s = new MagicString('abc\ndef')
+
+      s.indent(0)
+      assert.equal(s.toString(), 'abc\ndef')
+    })
+
+    it('should work with options when given a number', () => {
+      const s = new MagicString('abc\ndef\nghi')
+
+      s.overwrite(4, 7, 'XXX')
+      s.indent(2, { exclude: [4, 7] })
+      assert.equal(s.toString(), '  abc\nXXX\n  ghi')
+    })
   })
 })
