@@ -175,6 +175,10 @@ The `options` argument can have an `exclude` property, which is an array of `[st
 
 Returns true if the resulting source is empty (disregarding white space).
 
+### s.startsWith( prefix )
+
+Returns true if the generated string starts with `prefix`, including anything prepended. Returns `false` otherwise.
+
 ### s.lastChar()
 
 Returns the last character of the generated string, or `''` if it is empty.
