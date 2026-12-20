@@ -1239,6 +1239,13 @@ export class MagicString {
   }
 
   /**
+   * Returns true if the generated string starts with `prefix`.
+   */
+  startsWith(prefix: string): boolean {
+    return this.toString().startsWith(prefix)
+  }
+
+  /**
    * Returns the length of the generated string, counting only content attached to the original characters.
    * Content outside the string body (`s.prepend()`/`s.append()`, and inserts before the first or after the last
    * character) is not counted, so this can differ from `s.toString().length`.
